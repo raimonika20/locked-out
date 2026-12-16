@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #1b1530;
+  --color-paper: #fff6e0;
+  --color-desk: #b9a4f5;
+  --color-tangerine: #ff7a4d;
+  --color-sun: #ffd84d;
+}
