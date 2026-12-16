@@ -1,7 +1,7 @@
 export default function Home() {
   return (
     <main>
-      <h1>Next.js Starter</h1>
+      <h1>Locked Out</h1>
     </main>
   );
 }

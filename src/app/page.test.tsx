@@ -7,5 +7,5 @@ it("shows the page title", () => {
 
   const title = screen.getByRole("heading", { level: 1 });
 
-  expect(title.textContent).toBe("Next.js Starter");
+  expect(title.textContent).toBe("Locked Out");
 });
