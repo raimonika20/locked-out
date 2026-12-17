@@ -66,15 +66,15 @@ Then open http://localhost:3000 and put your mouse away.
 ## How it is built
 
 Next.js, React, TypeScript and Tailwind CSS. Vitest tests the game's rules and
-screens, and Playwright checks that the page opens in a real browser. GitHub
-Actions runs every check on each pull request.
+screens, and Playwright plays a full round in a real browser using only the
+keyboard. GitHub Actions runs every check on each pull request.
 
 | Where | What is there |
 |---|---|
 | `src/game/game-state.ts` | The rules: one function that decides what happens next |
 | `src/game/game.tsx` | The screens and the timer |
 | `src/game/sock-shop.tsx` | The shop and its barrier |
-| `e2e` | The browser test |
+| `e2e` | The browser tests |
 | `docs/tasks` | Learning tasks |
 
 | Command | What it does |
