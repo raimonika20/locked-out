@@ -8,6 +8,7 @@ import { ScreenHeading } from "./screen-heading";
 import { ActionButton } from "./action-button";
 import { SockShop } from "./sock-shop";
 import { Clock } from "./clock";
+import { BarrierReport } from "./barrier-report";
 
 export function Game() {
   const [state, dispatch] = useReducer(nextState, { status: "ready" });
@@ -77,6 +78,7 @@ function GameScreen({ state, dispatch }: GameScreenProps) {
           <ScreenHeading key="lockedOut">Locked out!</ScreenHeading>
           <p>You ran out of time.</p>
         </div>
+        <BarrierReport />
         <ActionButton onClick={() => dispatch({ type: "start" })}>
           Try again
         </ActionButton>
@@ -91,6 +93,7 @@ function GameScreen({ state, dispatch }: GameScreenProps) {
           <ScreenHeading key="escaped">Escaped!</ScreenHeading>
           <p>You escaped with {state.secondsLeft} seconds left.</p>
         </div>
+        <BarrierReport />
         <ActionButton onClick={() => dispatch({ type: "start" })}>
           Play again
         </ActionButton>

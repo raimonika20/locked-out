@@ -76,6 +76,24 @@ describe("Game", () => {
     expect(screen.getByText("Hint:")).toBeTruthy();
   });
 
+  it("explains the barrier after the player wins", () => {
+    press("Start");
+    press("Returns policy");
+
+    const report = screen.getByText("What locked you out?");
+
+    expect(report).toBeTruthy();
+  });
+
+  it("explains the barrier after the player loses", () => {
+    press("Start");
+    waitSeconds(60);
+
+    const report = screen.getByText("What locked you out?");
+
+    expect(report).toBeTruthy();
+  });
+
   it("starts a new round at 60 seconds after Try again", () => {
     press("Start");
     waitSeconds(60);
