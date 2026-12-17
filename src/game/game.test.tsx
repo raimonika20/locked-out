@@ -57,6 +57,16 @@ describe("Game", () => {
     expect(message).toBeTruthy();
   });
 
+  it("keeps the cookie banner's Close out of the keyboard's reach", () => {
+    press("Start");
+
+    const closeText = screen.getByText("Close");
+    const closeButton = screen.queryByRole("button", { name: "Close" });
+
+    expect(closeText).toBeTruthy();
+    expect(closeButton).toBeNull();
+  });
+
   it("starts a new round at 60 seconds after Try again", () => {
     press("Start");
     waitSeconds(60);

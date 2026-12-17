@@ -25,6 +25,24 @@ function ShopButton({ children, onClick }: ShopButtonProps) {
 }
 
 /**
+ * A cookie banner that covers the footer and ignores the keyboard.
+ */
+function CookieBanner({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="absolute -inset-4 flex items-center justify-between gap-4 bg-ink p-4 text-paper">
+      <p>We love cookies!</p>
+      {/* Barrier on purpose: Tab skips a div, so only a mouse can close this. */}
+      <div
+        onClick={onClose}
+        className="bg-tangerine px-4 py-2 font-bold text-ink"
+      >
+        Close
+      </div>
+    </div>
+  );
+}
+
+/**
  * The pretend shop where the player looks for the returns policy.
  */
 export function SockShop({ onEscape }: { onEscape: () => void }) {
@@ -33,6 +51,7 @@ export function SockShop({ onEscape }: { onEscape: () => void }) {
   // Every item except the returns policy is a wrong turn.
   const showWrongTurn = (name: string) =>
     setMessage(`${name}? Nice, but that won't free the cursor!`);
+  const [isBannerOpen, setIsBannerOpen] = useState(true);
 
   return (
     <div className="mt-4 grid gap-6 border-4 border-ink p-4">
@@ -57,13 +76,16 @@ export function SockShop({ onEscape }: { onEscape: () => void }) {
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="relative flex flex-wrap gap-3">
         {FOOTER.map((name) => (
           <ShopButton key={name} onClick={() => showWrongTurn(name)}>
             {name}
           </ShopButton>
         ))}
         <ShopButton onClick={onEscape}>Returns policy</ShopButton>
+        {isBannerOpen && (
+          <CookieBanner onClose={() => setIsBannerOpen(false)} />
+        )}
       </div>
     </div>
   );
