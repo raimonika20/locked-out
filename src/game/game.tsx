@@ -7,6 +7,7 @@ import { Prisoner } from "./prisoner";
 import { ScreenHeading } from "./screen-heading";
 import { ActionButton } from "./action-button";
 import { SockShop } from "./sock-shop";
+import { Clock } from "./clock";
 
 export function Game() {
   const [state, dispatch] = useReducer(nextState, { status: "ready" });
@@ -28,9 +29,12 @@ export function Game() {
       <DesktopWindow title="Case file">
         <GameScreen state={state} dispatch={dispatch} />
       </DesktopWindow>
-      <DesktopWindow title="Mouse jail">
-        <Prisoner isFree={state.status === "escaped"} />
-      </DesktopWindow>
+      <div className="contents lg:grid lg:content-start lg:gap-8">
+        <DesktopWindow title="Mouse jail">
+          <Prisoner isFree={state.status === "escaped"} />
+        </DesktopWindow>
+        <Clock state={state} />
+      </div>
     </div>
   );
 }
@@ -52,7 +56,6 @@ function GameScreen({ state, dispatch }: GameScreenProps) {
           <ScreenHeading key="playing">Open the returns policy</ScreenHeading>
           <p>Press Tab to move and Enter to open.</p>
         </div>
-        <p>{state.secondsLeft} seconds left</p>
 
         {/* Help players who are still stuck after 20 seconds. */}
         {state.secondsLeft <= 40 && (

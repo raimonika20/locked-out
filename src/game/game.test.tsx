@@ -33,7 +33,7 @@ describe("Game", () => {
     press("Start");
     waitSeconds(3);
 
-    const clock = screen.getByText("57 seconds left");
+    const clock = screen.getByText("00:57");
 
     expect(clock).toBeTruthy();
   });
@@ -81,7 +81,7 @@ describe("Game", () => {
     waitSeconds(60);
     press("Try again");
 
-    const clock = screen.getByText("60 seconds left");
+    const clock = screen.getByText("01:00");
 
     expect(clock).toBeTruthy();
   });
