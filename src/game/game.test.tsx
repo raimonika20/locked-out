@@ -33,7 +33,7 @@ describe("Game", () => {
     press("Start");
     waitSeconds(3);
 
-    const clock = screen.getByText("57 seconds left");
+    const clock = screen.getByText("00:57");
 
     expect(clock).toBeTruthy();
   });
@@ -50,11 +50,48 @@ describe("Game", () => {
   it("lets the player escape and shows the seconds left", () => {
     press("Start");
     waitSeconds(5);
-    press("Escape");
+    press("Returns policy");
 
     const message = screen.getByText("You escaped with 55 seconds left.");
 
     expect(message).toBeTruthy();
+  });
+
+  it("keeps the cookie banner's Close out of the keyboard's reach", () => {
+    press("Start");
+
+    const closeText = screen.getByText("Close");
+    const closeButton = screen.queryByRole("button", { name: "Close" });
+
+    expect(closeText).toBeTruthy();
+    expect(closeButton).toBeNull();
+  });
+
+  it("shows a hint after 20 seconds", () => {
+    press("Start");
+    waitSeconds(19);
+    expect(screen.queryByText("Hint:")).toBeNull();
+
+    waitSeconds(1);
+    expect(screen.getByText("Hint:")).toBeTruthy();
+  });
+
+  it("explains the barrier after the player wins", () => {
+    press("Start");
+    press("Returns policy");
+
+    const report = screen.getByText("Why was that so hard?");
+
+    expect(report).toBeTruthy();
+  });
+
+  it("explains the barrier after the player loses", () => {
+    press("Start");
+    waitSeconds(60);
+
+    const report = screen.getByText("Why was that so hard?");
+
+    expect(report).toBeTruthy();
   });
 
   it("starts a new round at 60 seconds after Try again", () => {
@@ -62,7 +99,7 @@ describe("Game", () => {
     waitSeconds(60);
     press("Try again");
 
-    const clock = screen.getByText("60 seconds left");
+    const clock = screen.getByText("01:00");
 
     expect(clock).toBeTruthy();
   });

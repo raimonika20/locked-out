@@ -13,7 +13,7 @@ export function ScreenHeading({ children }: { children: string }) {
 
   // -1 lets our code focus the heading without adding it to the Tab order.
   return (
-    <h2 ref={headingRef} tabIndex={-1}>
+    <h2 ref={headingRef} tabIndex={-1} className="w-fit text-3xl font-bold">
       {children}
     </h2>
   );
