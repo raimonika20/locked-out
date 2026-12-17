@@ -1,7 +1,12 @@
 import { useState } from "react";
+import { SockCard } from "./sock-card";
 
 const MENU = ["New in", "Gifts", "Sale"];
-const SOCKS = ["Zigzag socks", "Dotty socks", "Grape socks"];
+const SOCKS = [
+  { name: "Zigzag socks", cardColor: "bg-sun", sockColor: "fill-tangerine" },
+  { name: "Dotty socks", cardColor: "bg-mint", sockColor: "fill-paper" },
+  { name: "Grape socks", cardColor: "bg-bubblegum", sockColor: "fill-grape" },
+];
 const FOOTER = ["About us", "Stores"];
 
 type ShopButtonProps = {
@@ -68,11 +73,15 @@ export function SockShop({ onEscape }: { onEscape: () => void }) {
       {/* role="status" makes screen readers read out each new message. */}
       <p role="status">{message}</p>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        {SOCKS.map((name) => (
-          <ShopButton key={name} onClick={() => showWrongTurn(name)}>
-            {name}
-          </ShopButton>
+      <div className="grid grid-cols-3 gap-3">
+        {SOCKS.map((sock) => (
+          <SockCard
+            key={sock.name}
+            name={sock.name}
+            cardColor={sock.cardColor}
+            sockColor={sock.sockColor}
+            onClick={() => showWrongTurn(sock.name)}
+          />
         ))}
       </div>
 
