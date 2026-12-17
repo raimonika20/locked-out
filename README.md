@@ -6,6 +6,11 @@ The mouse cursor has been arrested. To free it, finish one simple job on a
 website before the clock runs out. It sounds easy, until the website starts
 getting in your way.
 
+**[Play it now](https://raimonika20.github.io/locked-out/)** on a computer with a
+keyboard. Phones have no Tab key, so the puzzle does not work there.
+
+![The game during a round. A yellow box says "Open the returns policy". Below it, a sock shop is partly covered by a cookie banner. On the right, a sad mouse cursor sits behind bars above a countdown clock.](docs/images/free-the-cursor.png)
+
 ## The idea
 
 Many people use the web without a mouse. Some have a motor disability or an
@@ -67,7 +72,8 @@ Then open http://localhost:3000 and put your mouse away.
 
 Next.js, React, TypeScript and Tailwind CSS. Vitest tests the game's rules and
 screens, and Playwright plays a full round in a real browser using only the
-keyboard. GitHub Actions runs every check on each pull request.
+keyboard. GitHub Actions runs every check on each pull request, then publishes
+the game to GitHub Pages after each merge.
 
 | Where | What is there |
 |---|---|
