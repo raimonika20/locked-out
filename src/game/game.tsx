@@ -9,6 +9,7 @@ import { ActionButton } from "./action-button";
 import { SockShop } from "./sock-shop";
 import { Clock } from "./clock";
 import { BarrierReport } from "./barrier-report";
+import { KeyboardKeys } from "./keyboard-keys";
 
 export function Game() {
   const [state, dispatch] = useReducer(nextState, { status: "ready" });
@@ -36,6 +37,7 @@ export function Game() {
         </DesktopWindow>
         <Clock state={state} />
       </div>
+      <KeyboardKeys />
     </div>
   );
 }
