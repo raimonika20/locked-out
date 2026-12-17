@@ -28,3 +28,29 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm test:e2e
+
+      # Build for GitHub Pages on every run, so a broken build shows up early.
+      - run: pnpm build
+        env:
+          GITHUB_PAGES: "true"
+
+      # Only main is published, so save the finished files there.
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: out
+
+  deploy:
+    # Wait for the checks, so a broken game is never published.
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
