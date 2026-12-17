@@ -50,7 +50,7 @@ describe("Game", () => {
   it("lets the player escape and shows the seconds left", () => {
     press("Start");
     waitSeconds(5);
-    press("Escape");
+    press("Returns policy");
 
     const message = screen.getByText("You escaped with 55 seconds left.");
 

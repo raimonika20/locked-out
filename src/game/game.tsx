@@ -6,6 +6,7 @@ import { nextState, type GameEvent, type GameState } from "./game-state";
 import { Prisoner } from "./prisoner";
 import { ScreenHeading } from "./screen-heading";
 import { ActionButton } from "./action-button";
+import { SockShop } from "./sock-shop";
 
 export function Game() {
   const [state, dispatch] = useReducer(nextState, { status: "ready" });
@@ -52,10 +53,7 @@ function GameScreen({ state, dispatch }: GameScreenProps) {
           <p>Press Tab to move and Enter to open.</p>
         </div>
         <p>{state.secondsLeft} seconds left</p>
-        {/* Temporary: the sock shop will replace this button. */}
-        <ActionButton onClick={() => dispatch({ type: "reachedGoal" })}>
-          Escape
-        </ActionButton>
+        <SockShop onEscape={() => dispatch({ type: "reachedGoal" })} />
       </>
     );
   }

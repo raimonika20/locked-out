@@ -1,0 +1,70 @@
+import { useState } from "react";
+
+const MENU = ["New in", "Gifts", "Sale"];
+const SOCKS = ["Zigzag socks", "Dotty socks", "Grape socks"];
+const FOOTER = ["About us", "Stores"];
+
+type ShopButtonProps = {
+  children: string;
+  onClick: () => void;
+};
+
+/**
+ * One thing in the shop that the player can open.
+ */
+function ShopButton({ children, onClick }: ShopButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="border-2 border-ink px-3 py-2 font-bold outline-offset-2 focus-visible:bg-sun focus-visible:outline-4 focus-visible:outline-ink"
+    >
+      {children}
+    </button>
+  );
+}
+
+/**
+ * The pretend shop where the player looks for the returns policy.
+ */
+export function SockShop({ onEscape }: { onEscape: () => void }) {
+  const [message, setMessage] = useState("Welcome! Socks for brave feet.");
+
+  // Every item except the returns policy is a wrong turn.
+  const showWrongTurn = (name: string) =>
+    setMessage(`${name}? Nice, but that won't free the cursor!`);
+
+  return (
+    <div className="mt-4 grid gap-6 border-4 border-ink p-4">
+      <p className="text-2xl font-bold">Toe-tally Socks</p>
+
+      <div className="flex flex-wrap gap-3">
+        {MENU.map((name) => (
+          <ShopButton key={name} onClick={() => showWrongTurn(name)}>
+            {name}
+          </ShopButton>
+        ))}
+      </div>
+
+      {/* role="status" makes screen readers read out each new message. */}
+      <p role="status">{message}</p>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {SOCKS.map((name) => (
+          <ShopButton key={name} onClick={() => showWrongTurn(name)}>
+            {name}
+          </ShopButton>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        {FOOTER.map((name) => (
+          <ShopButton key={name} onClick={() => showWrongTurn(name)}>
+            {name}
+          </ShopButton>
+        ))}
+        <ShopButton onClick={onEscape}>Returns policy</ShopButton>
+      </div>
+    </div>
+  );
+}
