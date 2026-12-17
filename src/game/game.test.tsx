@@ -67,6 +67,15 @@ describe("Game", () => {
     expect(closeButton).toBeNull();
   });
 
+  it("shows a hint after 20 seconds", () => {
+    press("Start");
+    waitSeconds(19);
+    expect(screen.queryByText("Hint:")).toBeNull();
+
+    waitSeconds(1);
+    expect(screen.getByText("Hint:")).toBeTruthy();
+  });
+
   it("starts a new round at 60 seconds after Try again", () => {
     press("Start");
     waitSeconds(60);

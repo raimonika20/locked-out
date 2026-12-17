@@ -53,6 +53,15 @@ function GameScreen({ state, dispatch }: GameScreenProps) {
           <p>Press Tab to move and Enter to open.</p>
         </div>
         <p>{state.secondsLeft} seconds left</p>
+
+        {/* Help players who are still stuck after 20 seconds. */}
+        {state.secondsLeft <= 40 && (
+          <p className="mt-4 border-4 border-ink bg-mint p-4">
+            <strong>Hint:</strong> Lost your outline? It&apos;s behind the
+            cookie banner. Keep pressing Tab, then press Enter to find out where
+            you are.
+          </p>
+        )}
         <SockShop onEscape={() => dispatch({ type: "reachedGoal" })} />
       </>
     );
