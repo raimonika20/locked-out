@@ -9,4 +9,12 @@
   --color-grape: #6c4de0;
   --color-mint: #8ee3c8;
   --color-bubblegum: #ffa8c8;
+  /* Three short hops, then the cursor rests. */
+  --animate-hop: hop 0.8s ease-in-out 3;
+
+  @keyframes hop {
+    50% {
+      transform: translateY(-15%);
+    }
+  }
 }
