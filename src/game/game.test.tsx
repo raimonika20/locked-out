@@ -80,7 +80,7 @@ describe("Game", () => {
     press("Start");
     press("Returns policy");
 
-    const report = screen.getByText("What locked you out?");
+    const report = screen.getByText("Why was that so hard?");
 
     expect(report).toBeTruthy();
   });
@@ -89,7 +89,7 @@ describe("Game", () => {
     press("Start");
     waitSeconds(60);
 
-    const report = screen.getByText("What locked you out?");
+    const report = screen.getByText("Why was that so hard?");
 
     expect(report).toBeTruthy();
   });
