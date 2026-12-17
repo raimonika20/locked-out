@@ -1,13 +1,13 @@
-# Next.js Starter
+# Locked Out
 
-A bare starting point: Next.js (App Router), React, TypeScript, Tailwind CSS,
-ESLint, Vitest and Playwright, with one sample page and a test of each kind.
+A game that turns a website into an escape room. Finish a simple mission using
+only the keyboard, before the clock runs out, and see which accessibility
+barriers stood in your way.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `pnpm install` | Install the packages |
 | `pnpm dev` | Start the app at http://localhost:3000 |
 | `pnpm test` | Run the unit tests once |
 | `pnpm test:watch` | Rerun unit tests as you save |
@@ -15,6 +15,4 @@ ESLint, Vitest and Playwright, with one sample page and a test of each kind.
 | `pnpm typecheck` | Check the types |
 | `pnpm lint` | Check the code style |
 
-## Starting a new project
-
-Replace "Next.js Starter" in `src/app` and `e2e`, and `name` in `package.json`.
+Learning tasks live in `docs/tasks`.
